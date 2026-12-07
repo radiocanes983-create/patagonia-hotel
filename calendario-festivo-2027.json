@@ -1,0 +1,125 @@
+{
+  "year": 2027,
+  "country": "Argentina",
+  "events": [
+    {
+      "date": "2027-01-01",
+      "name": "Año Nuevo",
+      "type": "Feriado nacional",
+      "theme": "ano-nuevo",
+      "note": "Celebración de comienzo de año."
+    },
+    {
+      "date": "2027-02-08",
+      "name": "Carnaval",
+      "type": "Feriado nacional",
+      "theme": "elegante",
+      "note": "Primer día de Carnaval; continúa el 9 de febrero."
+    },
+    {
+      "date": "2027-02-09",
+      "name": "Carnaval",
+      "type": "Feriado nacional",
+      "theme": "elegante",
+      "note": "Segundo día de Carnaval."
+    },
+    {
+      "date": "2027-03-24",
+      "name": "Día Nacional de la Memoria por la Verdad y la Justicia",
+      "type": "Feriado nacional",
+      "theme": "patria",
+      "note": "Conmemoración nacional."
+    },
+    {
+      "date": "2027-03-25",
+      "name": "Jueves Santo",
+      "type": "Día no laborable",
+      "theme": "pascuas",
+      "note": "Día no laborable; su aplicación depende del régimen correspondiente."
+    },
+    {
+      "date": "2027-03-26",
+      "name": "Viernes Santo",
+      "type": "Feriado nacional",
+      "theme": "pascuas",
+      "note": "Semana Santa."
+    },
+    {
+      "date": "2027-04-02",
+      "name": "Día del Veterano y de los Caídos en la Guerra de Malvinas",
+      "type": "Feriado nacional",
+      "theme": "patria",
+      "note": "Conmemoración nacional."
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Día del Trabajador",
+      "type": "Feriado nacional",
+      "theme": "patria",
+      "note": "Fecha inamovible."
+    },
+    {
+      "date": "2027-05-25",
+      "name": "Día de la Revolución de Mayo",
+      "type": "Feriado nacional",
+      "theme": "patria",
+      "note": "Fecha patria."
+    },
+    {
+      "date": "2027-06-20",
+      "name": "Paso a la Inmortalidad del General Manuel Belgrano – Día de la Bandera",
+      "type": "Feriado nacional",
+      "theme": "patria",
+      "note": "Fecha inamovible."
+    },
+    {
+      "date": "2027-06-21",
+      "name": "Paso a la Inmortalidad del General Martín Miguel de Güemes",
+      "type": "Feriado trasladado",
+      "theme": "patria",
+      "note": "Traslado informado para 2027; verificar calendario oficial antes de publicar."
+    },
+    {
+      "date": "2027-07-09",
+      "name": "Día de la Independencia",
+      "type": "Feriado nacional",
+      "theme": "patria",
+      "note": "Fecha patria."
+    },
+    {
+      "date": "2027-08-16",
+      "name": "Paso a la Inmortalidad del General José de San Martín",
+      "type": "Feriado trasladado",
+      "theme": "patria",
+      "note": "Traslado informado para 2027; verificar calendario oficial antes de publicar."
+    },
+    {
+      "date": "2027-10-11",
+      "name": "Día del Respeto a la Diversidad Cultural",
+      "type": "Feriado trasladado",
+      "theme": "patria",
+      "note": "Traslado informado para 2027; verificar calendario oficial antes de publicar."
+    },
+    {
+      "date": "2027-11-20",
+      "name": "Día de la Soberanía Nacional",
+      "type": "Feriado nacional",
+      "theme": "patria",
+      "note": "La eventual fecha de traslado debe confirmarse oficialmente."
+    },
+    {
+      "date": "2027-12-08",
+      "name": "Inmaculada Concepción de María",
+      "type": "Feriado nacional",
+      "theme": "navidad",
+      "note": "Fecha tradicional de inicio de los preparativos navideños."
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Navidad",
+      "type": "Feriado nacional",
+      "theme": "navidad",
+      "note": "Celebración navideña."
+    }
+  ]
+}

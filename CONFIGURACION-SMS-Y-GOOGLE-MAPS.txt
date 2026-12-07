@@ -1,0 +1,40 @@
+PATAGONIA HOTEL - CONFIGURACIÓN DE SMS Y MAPAS
+
+GOOGLE MAPS
+- La web muestra un mapa embebido y un enlace de indicaciones hasta España 761, General Acha, La Pampa, Argentina.
+- Para que Google Maps muestre el perfil comercial oficial, reclamá/verificá el Perfil de Empresa de Google y comprobá que el pin esté colocado en la entrada correcta.
+
+AVISOS DE TEMPORADA
+- La banda superior avisa que se recomienda reservar con anticipación en temporada alta.
+- El texto es informativo; no afirma disponibilidad ni ocupación real.
+
+RESPUESTA SMS AUTOMÁTICA
+El envío real requiere un proveedor SMS (el proyecto incluye integración de ejemplo con Twilio).
+1. Instalar Node.js en el servidor.
+2. Copiar .env.example como .env y completar credenciales privadas de Twilio. No publicar ni compartir .env.
+3. Ejecutar npm install y npm start.
+4. Publicar el servidor bajo HTTPS.
+5. En Twilio, configurar el webhook de mensajes entrantes como:
+   https://TU-DOMINIO/webhooks/twilio/incoming
+6. Configurar un número SMS habilitado para Argentina y verificar los requisitos, costos y reglas de remitentes del proveedor.
+7. Probar el envío y recepción antes de habilitarlo a huéspedes.
+
+El endpoint /api/booking-confirmation envía una confirmación de solicitud solo cuando el huésped marca la casilla de consentimiento SMS.
+El webhook de SMS entrantes responde con el texto:
+"Gracias por alojarte en nuestro hotel. ¡Que tengas una excelente estadía!"
+
+IMPORTANTE
+- Esta descarga no incluye una cuenta Twilio, un número SMS ni credenciales.
+- Sin esas credenciales y un servidor público HTTPS, el sistema no puede enviar SMS reales.
+- La respuesta automática se activa al recibir un SMS en el número del hotel. Para mensajes enviados por la web, el endpoint manda un SMS de confirmación de solicitud.
+- La versión actual de reservas sigue guardando los registros en el navegador; hace falta una base de datos central para uso multiusuario real.
+
+
+EDITOR EXCLUSIVO DEL SITIO
+- Abrir https://TU-DOMINIO/editor.html
+- Configurar EDITOR_PASSWORD y SESSION_SECRET en el archivo .env del servidor.
+- No usar claves de demostración ni publicar el archivo .env.
+- El editor permite modificar textos de portada, cambiar la foto principal y agregar/quitar fotos de galería.
+- La clave se valida en el servidor y las operaciones de edición requieren sesión autenticada.
+- Usar HTTPS en producción. Para despliegue serio, configurar un almacén de sesiones persistente y copias de seguridad del directorio imagenes y de gallery-config.json.
+- El crédito al pie de página dice: Programador y desarrollador: Marino-Gomez@2027.

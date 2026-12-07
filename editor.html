@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Editor del sitio | Patagonia Hotel</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f2;color:#20342f;font:15px/1.5 system-ui,Arial}.wrap{max-width:850px;margin:5vh auto;padding:20px}.card{background:#fff;border:1px solid #e1e7e1;border-radius:16px;padding:25px;box-shadow:0 12px 35px #1a3b3012;margin-bottom:18px}h1,h2{font-family:Georgia,serif}h1{margin:4px 0 8px;font-size:32px}.muted{color:#687872}.field{display:grid;gap:6px;margin:14px 0}.field label{font-weight:750;font-size:13px}.field input,.field textarea,.field select{width:100%;padding:12px;border:1px solid #dce4dd;border-radius:9px;font:inherit;background:#fff;color:#20342f}.field input[type=checkbox]{width:auto;padding:0;accent-color:#173d39}.field textarea{min-height:90px}button{border:0;border-radius:9px;background:#173d39;color:white;padding:11px 17px;font-weight:750;cursor:pointer}.secondary{background:#eaf0eb;color:#173d39}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.hidden{display:none!important}.note{background:#fff5df;color:#75531c;padding:12px;border-radius:9px;font-size:13px}.status{margin-top:12px;color:#2f704d}.galleryitem{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid #e3e9e3;border-radius:10px;margin:8px 0}.galleryitem img{width:90px;height:65px;object-fit:cover;border-radius:7px}.galleryitem button{background:#a44338;padding:7px 10px}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+
+.holiday-list .galleryitem{background:#fbfcfa}.holiday-list .galleryitem button{white-space:nowrap;background:#eaf0eb;color:#173d39;border:1px solid #dce6dd}.holiday-list .galleryitem button:hover{background:#dce9df}
+</style></head><body><div class="wrap">
+<div id="login" class="card"><div class="muted">PATAGONIA HOTEL · ÁREA PRIVADA</div><h1>Editor exclusivo del sitio web</h1><p class="muted">Acceso reservado al programador autorizado.</p><div class="note">La clave se valida en el servidor. No se guarda en esta página. Configurá EDITOR_PASSWORD en el archivo .env del servidor.</div><div class="field"><label>Contraseña de administrador web</label><input id="password" type="password" autocomplete="current-password"></div><button id="loginBtn">Ingresar al editor</button><p id="loginMsg" class="status"></p><p><a href="index.html">← Volver al sitio público</a></p></div>
+<div id="editor" class="hidden">
+<div class="card top"><div><div class="muted">PATAGONIA HOTEL</div><h1>Editor del sitio web</h1><div class="muted">Portada, textos, galería y calendario festivo automático</div></div><div class="row"><a href="index.html">Ver web</a><button class="secondary" id="logout">Cerrar sesión</button></div></div>
+<div class="card"><h2>Textos de portada</h2><form id="contentForm"><div class="field"><label>Título principal</label><input name="title" maxlength="160"></div><div class="field"><label>Subtítulo</label><input name="subtitle" maxlength="160"></div><div class="field"><label>Descripción</label><textarea name="description" maxlength="500"></textarea></div><button>Guardar textos</button></form><p id="contentMsg" class="status"></p></div>
+<div class="card"><h2>Renovar fotografía de portada</h2><form id="coverForm"><div class="field"><label>Seleccionar nueva portada (JPG, PNG o WEBP; máximo 8 MB)</label><input type="file" name="cover" accept="image/jpeg,image/png,image/webp" required></div><button>Actualizar portada</button></form><p id="coverMsg" class="status"></p></div>
+<div class="card"><h2>Galería de fotografías</h2><form id="galleryForm"><div class="field"><label>Agregar fotografías (hasta 12 por carga)</label><input type="file" name="photos" accept="image/jpeg,image/png,image/webp" multiple required></div><button>Agregar a la galería</button></form><p id="galleryMsg" class="status"></p><div id="galleryList"></div></div>
+
+<div class="card"><h2>Decoración automática de fechas festivas</h2><p class="muted">Elegí una celebración, un mensaje y el período. La decoración aparece sola al comenzar y se retira al terminar la fecha final, sin intervención del programador.</p>
+<form id="seasonalForm">
+<div class="field"><label><input type="checkbox" name="enabled" value="true" style="width:auto"> Activar decoración festiva</label></div>
+<div class="field"><label>Estilo de decoración</label><select name="theme"><option value="elegante">Elegante y discreto</option><option value="navidad">Navidad</option><option value="ano-nuevo">Año Nuevo</option><option value="pascuas">Pascuas</option><option value="patria">Fechas patrias</option></select></div>
+<div class="field"><label>Mensaje para los huéspedes</label><input name="message" maxlength="180" placeholder="Felices fiestas. Gracias por elegir PATAGONIA HOTEL."></div>
+<div class="row"><div class="field" style="flex:1"><label>Fecha de inicio</label><input type="date" name="startDate"></div><div class="field" style="flex:1"><label>Fecha de finalización</label><input type="date" name="endDate"></div></div>
+<button>Guardar calendario festivo</button></form><p id="seasonalMsg" class="status"></p><div class="note">La decoración se calcula con la fecha local del visitante. Al pasar la fecha final deja de mostrarse automáticamente; la configuración queda guardada para reutilizarla o cambiarla.</div></div>
+
+<div class="card"><h2>Calendario anual de celebraciones argentinas · 2027</h2><p class="muted">Fechas de referencia para preparar mensajes y decoraciones. Elegí una celebración para cargarla en el calendario automático; después podrás ajustar cuántos días dura la decoración.</p><div id="holidayCalendar" class="holiday-list"><p class="muted">Cargando calendario…</p></div><p class="note">Algunas fechas trasladables y días no laborables pueden requerir confirmación oficial. Revisá las fechas antes de publicar una campaña.</p></div>
+<div class="card"><div class="note">Las modificaciones se aplican al sitio publicado cuando está conectado al servidor. Hacé copias de seguridad de las imágenes y del archivo gallery-config.json.</div></div>
+</div></div>
+<script>
+const $=s=>document.querySelector(s);
+async function api(url,opts={}){const r=await fetch(url,{credentials:"same-origin",...opts});let d={};try{d=await r.json()}catch{}if(!r.ok)throw new Error(d.message||"No se pudo completar la operación.");return d}
+function showEditor(){ $("#login").classList.add("hidden");$("#editor").classList.remove("hidden");loadContent();loadGallery();loadSeasonal()}
+async function check(){try{const x=await api("/api/editor/session");if(x.authenticated)showEditor()}catch{}}
+$("#loginBtn").onclick=async()=>{try{await api("/api/editor/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:$("#password").value})});$("#loginMsg").textContent="Acceso autorizado.";showEditor()}catch(e){$("#loginMsg").textContent=e.message}};
+$("#password").addEventListener("keydown",e=>{if(e.key==="Enter")$("#loginBtn").click()});
+$("#logout").onclick=async()=>{await api("/api/editor/logout",{method:"POST"});location.reload()};
+async function loadContent(){try{const d=await api("/api/editor/content");Object.entries(d).forEach(([k,v])=>{if($("#contentForm").elements[k])$("#contentForm").elements[k].value=v})}catch(e){$("#contentMsg").textContent=e.message}}
+$("#contentForm").onsubmit=async e=>{e.preventDefault();try{await api("/api/editor/content",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.fromEntries(new FormData(e.target)))});$("#contentMsg").textContent="Textos actualizados correctamente."}catch(x){$("#contentMsg").textContent=x.message}};
+$("#coverForm").onsubmit=async e=>{e.preventDefault();try{const d=await api("/api/editor/cover",{method:"POST",body:new FormData(e.target)});$("#coverMsg").textContent="Portada actualizada: "+d.cover;e.target.reset()}catch(x){$("#coverMsg").textContent=x.message}};
+$("#galleryForm").onsubmit=async e=>{e.preventDefault();try{const d=await api("/api/editor/gallery",{method:"POST",body:new FormData(e.target)});$("#galleryMsg").textContent="Galería actualizada.";e.target.reset();renderGallery(d.images)}catch(x){$("#galleryMsg").textContent=x.message}};
+
+async function loadSeasonal(){try{const d=await api("/api/editor/seasonal");const f=$("#seasonalForm");f.elements.enabled.checked=!!d.enabled;f.elements.theme.value=d.theme||"elegante";f.elements.message.value=d.message||"";f.elements.startDate.value=d.startDate||"";f.elements.endDate.value=d.endDate||"";}catch(e){$("#seasonalMsg").textContent=e.message}}
+$("#seasonalForm").onsubmit=async e=>{e.preventDefault();const f=e.target;const payload={enabled:f.elements.enabled.checked,theme:f.elements.theme.value,message:f.elements.message.value,startDate:f.elements.startDate.value,endDate:f.elements.endDate.value};try{await api("/api/editor/seasonal",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});$("#seasonalMsg").textContent="Calendario festivo guardado. La decoración se activará y desactivará según las fechas.";}catch(x){$("#seasonalMsg").textContent=x.message}};
+
+async function loadGallery(){try{const d=await api("/api/public/gallery");renderGallery(d.images||[])}catch{}}
+function renderGallery(items){$("#galleryList").innerHTML=items.length?items.map((x,i)=>`<div class="galleryitem"><img src="${x.url}" alt=""><div style="flex:1;overflow-wrap:anywhere">${x.alt||x.url}</div><button data-delete="${i}">Quitar</button></div>`).join(""):"<p class='muted'>Todavía no hay fotos administradas desde este editor.</p>";document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=async()=>{if(!confirm("¿Quitar esta imagen de la galería?"))return;try{const d=await api("/api/editor/gallery/"+b.dataset.delete,{method:"DELETE"});renderGallery(d.images)}catch(e){$("#galleryMsg").textContent=e.message}})}
+const holidayData = [
+{date:"2027-01-01",name:"Año Nuevo",type:"Feriado nacional",theme:"ano-nuevo"},
+{date:"2027-02-08",name:"Carnaval",type:"Feriado nacional · día 1",theme:"elegante"},
+{date:"2027-02-09",name:"Carnaval",type:"Feriado nacional · día 2",theme:"elegante"},
+{date:"2027-03-24",name:"Día de la Memoria por la Verdad y la Justicia",type:"Feriado nacional",theme:"patria"},
+{date:"2027-03-25",name:"Jueves Santo",type:"Día no laborable",theme:"pascuas"},
+{date:"2027-03-26",name:"Viernes Santo",type:"Feriado nacional",theme:"pascuas"},
+{date:"2027-04-02",name:"Día del Veterano y de los Caídos en Malvinas",type:"Feriado nacional",theme:"patria"},
+{date:"2027-05-01",name:"Día del Trabajador",type:"Feriado nacional",theme:"patria"},
+{date:"2027-05-25",name:"Revolución de Mayo",type:"Feriado nacional",theme:"patria"},
+{date:"2027-06-20",name:"Día de la Bandera",type:"Feriado nacional",theme:"patria"},
+{date:"2027-06-21",name:"General Martín Miguel de Güemes",type:"Traslado informado · verificar",theme:"patria"},
+{date:"2027-07-09",name:"Día de la Independencia",type:"Feriado nacional",theme:"patria"},
+{date:"2027-08-16",name:"General José de San Martín",type:"Traslado informado · verificar",theme:"patria"},
+{date:"2027-10-11",name:"Día del Respeto a la Diversidad Cultural",type:"Traslado informado · verificar",theme:"patria"},
+{date:"2027-11-20",name:"Día de la Soberanía Nacional",type:"Feriado nacional · traslado a confirmar",theme:"patria"},
+{date:"2027-12-08",name:"Inmaculada Concepción de María",type:"Feriado nacional",theme:"navidad"},
+{date:"2027-12-25",name:"Navidad",type:"Feriado nacional",theme:"navidad"}
+];
+const holidayBox=$("#holidayCalendar");
+holidayBox.innerHTML=holidayData.map((h,i)=>`<div class="galleryitem" style="justify-content:space-between;align-items:center"><div style="flex:1"><strong>${h.date.split('-').reverse().join('/')}</strong> · ${h.name}<div class="muted" style="font-size:12px">${h.type}</div></div><button type="button" class="secondary" data-holiday="${i}">Preparar decoración</button></div>`).join("");
+holidayBox.querySelectorAll("[data-holiday]").forEach(btn=>btn.onclick=()=>{const h=holidayData[Number(btn.dataset.holiday)];const f=$("#seasonalForm");f.elements.enabled.checked=true;f.elements.theme.value=h.theme;f.elements.message.value=(h.theme==="navidad"?"✨ PATAGONIA HOTEL te desea felices fiestas. ✨":h.theme==="patria"?"PATAGONIA HOTEL acompaña esta fecha de nuestra historia argentina.":h.theme==="pascuas"?"PATAGONIA HOTEL les desea una Semana Santa en paz.":"PATAGONIA HOTEL te desea un excelente comienzo de año.");f.elements.startDate.value=h.date;f.elements.endDate.value=h.date;$("#seasonalMsg").textContent="Fecha cargada. Si querés, ampliá el período antes de guardar.";f.scrollIntoView({behavior:"smooth",block:"center"});});
+check();
+</script></body></html>

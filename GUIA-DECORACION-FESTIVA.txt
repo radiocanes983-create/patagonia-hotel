@@ -1,0 +1,17 @@
+PATAGONIA HOTEL - DECORACION FESTIVA AUTOMATICA
+
+CONFIGURACION NAVIDENA INICIAL
+- Inicio: 08/12/2026
+- Finalizacion: 06/01/2027 (período inicial propuesto, editable desde el panel)
+- Estilo: Navidad sobria, verde profundo, luces y detalles dorados.
+- Mensaje: PATAGONIA HOTEL te desea una Navidad llena de paz y momentos especiales.
+
+La decoración está activada en seasonal-config.json. La web la muestra solo dentro del período configurado y la oculta automáticamente al finalizar. No requiere una tarea programada: la fecha se evalúa al cargar el sitio.
+
+CALENDARIO ANUAL
+El panel privado incorpora un calendario de referencia de celebraciones y feriados nacionales argentinos de 2027. El botón “Preparar decoración” copia la fecha y el tema al formulario; podés ajustar el período y el mensaje antes de guardar.
+
+IMPORTANTE
+Algunas fechas trasladables y días no laborables pueden estar sujetos a confirmación oficial. Verificá las fechas antes de publicar campañas. El calendario es una ayuda editorial, no un calendario laboral legal.
+
+Para administrar: inicia el servidor (npm install y npm start), configura EDITOR_PASSWORD y SESSION_SECRET en .env, abre /editor.html e inicia sesión.
